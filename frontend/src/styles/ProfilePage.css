@@ -1,0 +1,533 @@
+/* --- ProfilePage.jsx --- */
+
+/* Style for the header with the edit button */
+.profile-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Allow wrapping */
+}
+
+.edit-profile-btn {
+    background-color: var(--card-background);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+.edit-profile-btn:hover {
+    background-color: var(--highlight-color);
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+/* Form for editing username inline */
+.inline-edit-form {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.inline-edit-form input {
+    margin-bottom: 0; /* Override default */
+    font-size: 1.5rem; /* Match h1 */
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+}
+.inline-edit-form button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Re-use the form layout from collab page */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* List of subjects the user is tutoring */
+.profile-subjects-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.profile-subject-item {
+    background-color: var(--background-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile-subject-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.profile-subject-info strong {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.profile-subject-info span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* --- Portfolio List Styles --- */
+
+.portfolio-list-container {
+    /* This container is the right column in the grid */
+    border-left: 1px solid var(--border-color);
+    padding-left: 2rem;
+}
+/* On small screens, remove the border */
+@media (max-width: 992px) {
+    .portfolio-list-container {
+        border-left: none;
+        padding-left: 0;
+        margin-top: 2rem;
+        border-top: 1px solid var(--border-color);
+        padding-top: 2rem;
+    }
+}
+
+
+.portfolio-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.portfolio-item {
+    background-color: var(--background-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.portfolio-item-info {
+    flex-grow: 1;
+}
+
+.portfolio-item-info strong {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.portfolio-item-info p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0.25rem 0 0 0;
+}
+
+/* Grouped view styles */
+.portfolio-view {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.portfolio-group h4 {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+
+/* Badge for entry type */
+.entry-type {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.entry-type-skill {
+    background-color: rgba(0, 123, 255, 0.2); /* Blue */
+    color: var(--accent-blue);
+}
+.entry-type-achievement {
+    background-color: rgba(40, 167, 69, 0.2); /* Green */
+    color: var(--accent-green);
+}
+.entry-type-certification {
+    background-color: rgba(253, 126, 20, 0.2); /* Orange */
+    color: var(--accent-orange);
+}
+
+
+/* --- Feedback List Styles (re-used from Collaborate.css) --- */
+.feedback-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.feedback-item {
+    background-color: var(--background-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.feedback-rating {
+    font-size: 1.25rem;
+    color: var(--accent-orange);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.feedback-comment {
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.feedback-details {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.feedback-details strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}/* --- ProfilePage.jsx --- */
+
+/* Style for the header with the edit button */
+.profile-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Allow wrapping */
+}
+
+.edit-profile-btn {
+    background-color: var(--card-background);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+.edit-profile-btn:hover {
+    background-color: var(--highlight-color);
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+/* Form for editing username inline */
+.inline-edit-form {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.inline-edit-form input {
+    margin-bottom: 0; /* Override default */
+    font-size: 1.5rem; /* Match h1 */
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+}
+.inline-edit-form button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Re-use the form layout from collab page */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* List of subjects the user is tutoring */
+.profile-subjects-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.profile-subject-item {
+    background-color: var(--background-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile-subject-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.profile-subject-info strong {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.profile-subject-info span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* --- Portfolio List Styles --- */
+
+.portfolio-list-container {
+    /* This container is the right column in the grid */
+    border-left: 1px solid var(--border-color);
+    padding-left: 2rem;
+}
+/* On small screens, remove the border */
+@media (max-width: 992px) {
+    .portfolio-list-container {
+        border-left: none;
+        padding-left: 0;
+        margin-top: 2rem;
+        border-top: 1px solid var(--border-color);
+        padding-top: 2rem;
+    }
+}
+
+
+.portfolio-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.portfolio-item {
+    background-color: var(--background-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.portfolio-item-info {
+    flex-grow: 1;
+}
+
+.portfolio-item-info strong {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.portfolio-item-info p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0.25rem 0 0 0;
+}
+
+/* Grouped view styles */
+.portfolio-view {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.portfolio-group h4 {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+
+/* Badge for entry type */
+.entry-type {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.entry-type-skill {
+    background-color: rgba(0, 123, 255, 0.2); /* Blue */
+    color: var(--accent-blue);
+}
+.entry-type-achievement {
+    background-color: rgba(40, 167, 69, 0.2); /* Green */
+    color: var(--accent-green);
+}
+.entry-type-certification {
+    background-color: rgba(253, 126, 20, 0.2); /* Orange */
+    color: var(--accent-orange);
+}
+
+
+/* --- Feedback List Styles (re-used from Collaborate.css) --- */
+.feedback-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.feedback-item {
+    background-color: var(--background-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.feedback-rating {
+    font-size: 1.25rem;
+    color: var(--accent-orange);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.feedback-comment {
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.feedback-details {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.feedback-details strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* --- ⭐ NEW: AvailabilityManager.jsx Styles --- */
+
+.availability-manager-v2 {
+    display: flex;
+    flex-direction: column;
+}
+
+.availability-manager-v2 h3 {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.availability-manager-v2 p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.availability-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+/* On small screens, stack the calendar and slots */
+@media (max-width: 992px) {
+    .availability-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.calendar-container {
+    /* Styles for the react-calendar wrapper */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--background-dark);
+}
+
+.slots-container {
+    max-height: 400px; /* Make the slot list scrollable if it's long */
+    overflow-y: auto;
+    padding-right: 10px; /* For the scrollbar */
+}
+
+.slots-container h4 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.slot-btn {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+/* Default "Unavailable" state */
+.slot-btn.unavailable {
+    background-color: var(--background-dark);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    opacity: 0.6;
+    cursor: pointer;
+}
+.slot-btn.unavailable:hover {
+    background-color: var(--highlight-color);
+    color: var(--text-primary);
+    opacity: 1;
+}
+
+/* "Available" state */
+.slot-btn.available {
+    background-color: var(--accent-green);
+    color: white;
+    border: 1px solid var(--accent-green);
+}
+.slot-btn.available:hover {
+    background-color: #218838;
+}
+
+/* --- Styles for the "Edit Mode" forms container --- */
+.edit-mode-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px dashed var(--border-color);
+    padding-bottom: 2rem;
+}

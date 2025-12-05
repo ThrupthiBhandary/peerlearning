@@ -1,0 +1,142 @@
+/* ** --- React Calendar Dark Theme Stylesheet ---
+** This file imports and overrides the default react-calendar styles.
+*/
+
+/* 1. Import the default styles FIRST */
+@import 'react-calendar/dist/Calendar.css';
+
+/* 2. Dark Theme Overrides (Using your new Pink theme) */
+
+/* --- ⭐ Define your custom pink colors --- */
+:root {
+    --accent-pink: rgb(231, 80, 150); /* Your main "wish" pink */
+    
+    /* A truly faded pink for backgrounds */
+    --accent-pink-faded: rgba(231, 80, 150, 0.15); 
+    
+    /* A darker pink for hovering over an active button */
+    --accent-pink-hover: rgb(190, 70, 130); 
+}
+
+/* Main calendar container */
+.react-calendar {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    background: var(--card-background); /* Use your card background */
+    font-family: var(--font-family);
+    border-radius: 8px;
+    padding: 0.5rem; /* Add some padding */
+}
+
+/* ⭐ FIX: Navigation header (Month, Year, Arrows) */
+.react-calendar__navigation {
+    display: flex;
+    height: 44px;
+    margin-bottom: 0.5em;
+}
+/* This styles all buttons in the nav: <, <<, "November 2025", >, >> */
+.react-calendar__navigation button {
+    min-width: 44px;
+    background: none;
+    border: none;
+    color: var(--text-primary); /* Ensures text is visible */
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px; 
+}
+/* Use your new pink faded color for the hover */
+.react-calendar__navigation button:hover:not(:disabled),
+.react-calendar__navigation button:focus:not(:disabled) {
+    background-color: var(--accent-pink-faded); /* NOT var(--highlight-color) */
+}
+/* This is the main "November 2025" button */
+.react-calendar__navigation__label {
+    flex-grow: 1 !important;
+    font-weight: 700 !important;
+    font-size: 1.1rem !important;
+    color: var(--text-primary) !important;
+    /* Ensure the button itself has no white background */
+    background: none !important;
+    border: none !important;
+}
+
+/* --- ⭐ CRITICAL FIX FOR INVISIBLE ARROWS --- */
+/* This rule targets the disabled arrows (<, <<) */
+.react-calendar__navigation button:disabled {
+    background: none !important; /* Remove the white background */
+    color: var(--text-secondary) !important; /* Make the arrows gray */
+    opacity: 0.4; /* Fade them out */
+    cursor: not-allowed;
+}
+/* ------------------------------------------- */
+
+
+/* Weekday headers (Mon, Tue, Wed...) */
+.react-calendar__month-view__weekdays {
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 0.75em;
+    color: var(--text-secondary);
+}
+.react-calendar__month-view__weekdays__weekday {
+    padding: 0.5em;
+}
+
+/* Day Tiles (The numbers) */
+.react-calendar__tile {
+    max-width: 100%;
+    padding: 10px 6.6667px;
+    background: none;
+    text-align: center;
+    line-height: 1.5rem;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 6px;
+    color: var(--text-primary); /* Make numbers white */
+}
+
+/* --- Tile States --- */
+
+/* This fixes the "invisible numbers" for other months */
+.react-calendar__tile--neighboringMonth {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+/* Style for "passed days" (which are disabled) */
+.react-calendar__tile:disabled {
+    /* Use a slightly different pink for passed days vs. disabled arrows */
+    background-color: var(--accent-pink-faded);
+    color: var(--text-secondary);
+    opacity: 0.5; /* Make them look faded */
+}
+.react-calendar__tile:disabled:hover {
+    background-color: var(--accent-pink-faded);
+}
+
+
+/* Hover for "other tiles" */
+.react-calendar__tile:hover:not(:disabled) {
+    background-color: var(--accent-pink-faded);
+}
+
+/* Today's Date */
+.react-calendar__tile--now {
+    background: var(--accent-pink-faded);
+    border: 1px solid var(--accent-pink); /* Use theme pink */
+    font-weight: 700;
+}
+.react-calendar__tile--now:hover {
+    background: var(--accent-pink-faded);
+}
+
+/* The Active/Selected Date */
+.react-calendar__tile--active {
+    background: var(--accent-pink); /* Use theme pink */
+    color: white; /* White text */
+    font-weight: 700;
+}
+.react-calendar__tile--active:hover {
+    background: var(--accent-pink-hover); /* Use theme pink hover */
+}

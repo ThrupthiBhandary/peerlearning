@@ -1,0 +1,212 @@
+/* --- Dashboard Container --- */
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    color: #fff;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+.dashboard-header p {
+    color: #aaa;
+    margin-top: 0.5rem;
+}
+
+/* --- 2. Image Banner Section --- */
+.banner-section {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid #333;
+    /* Setup aspect ratio container to prevent layout shift */
+    height: 300px; 
+    background-color: #000;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the area without stretching */
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.banner-section:hover .hero-image {
+    transform: scale(1.02); /* Subtle zoom effect */
+}
+
+/* --- 3. Quick Actions Row --- */
+.quick-actions-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.quick-action-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Color Themes for Buttons */
+.quick-action-card.blue {
+    background: linear-gradient(135deg, #0F3460 0%, #16213E 100%);
+    border: 1px solid #1a5cff;
+}
+.quick-action-card.pink {
+    background: linear-gradient(135deg, #901137 0%, #52031a 100%);
+    border: 1px solid #E94560;
+}
+.quick-action-card.purple {
+    background: linear-gradient(135deg, #5b2a8a 0%, #2e114b 100%);
+    border: 1px solid #9b59b6;
+}
+
+.quick-action-card .icon {
+    font-size: 2rem;
+}
+
+.action-text h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+.action-text p {
+    margin: 0.2rem 0 0 0;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* --- 4. Main Grid Layout --- */
+.dashboard-grid-layout {
+    display: grid;
+    /* ⭐ MODIFIED: Changed from '2fr 1fr' to '3fr 1fr' to make the left column wider and right column narrower */
+    grid-template-columns: 3fr 1fr; 
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid-layout {
+        grid-template-columns: 1fr; /* Stack on mobile */
+    }
+}
+
+/* --- Cards Generic --- */
+.dashboard-card {
+    background-color: #1A1A2E;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 0.5rem;
+}
+
+.card-header h3 { margin: 0; color: #fff; }
+.see-all-link { color: var(--accent-pink, #E94560); text-decoration: none; font-size: 0.9rem; }
+
+/* Upcoming Session Card */
+.next-session-placeholder {
+    background: rgba(255,255,255,0.03);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+}
+.time-badge {
+    display: inline-block;
+    background: #0F3460;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+    color: #4cd137;
+}
+.dashboard-chat-btn {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 0.6rem;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.dashboard-chat-btn:hover { background-color: #2980b9; }
+
+/* Stats Overview */
+.stats-mini-grid {
+    display: flex;
+    justify-content: space-around;
+}
+.mini-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.mini-stat .num {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #E94560;
+}
+.mini-stat .label {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* Active Collaboration */
+.activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.activity-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #333;
+}
+.activity-list li:last-child { border-bottom: none; }
+
+.tag {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 8px;
+    font-weight: bold;
+}
+.tag.hackathon { background: #f39c12; color: #000; }
+.tag.help { background: #e74c3c; color: #fff; }
+
+.view-more-btn {
+    display: block;
+    text-align: center;
+    margin-top: 1rem;
+    color: #aaa;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border: 1px solid #444;
+    padding: 0.5rem;
+    border-radius: 6px;
+}
+.view-more-btn:hover { background: #333; color: #fff; }

@@ -1,0 +1,168 @@
+.chat-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Default (Small) Size */
+.chat-container {
+    width: 400px;
+    height: 500px;
+    background: #1A1A2E; /* Your dark theme background */
+    border: 1px solid #333;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: all 0.3s ease; /* Smooth transition when resizing */
+}
+
+/* ⭐ NEW: Maximized Size */
+.chat-container.maximized {
+    width: 90vw;  /* 90% of viewport width */
+    height: 90vh; /* 90% of viewport height */
+    max-width: 1200px; /* Don't get too wide on huge monitors */
+}
+
+.chat-header {
+    padding: 15px;
+    background: #16213E;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+}
+
+.chat-header h3 { margin: 0; color: #fff; font-size: 1rem; }
+
+/* ⭐ UPDATED: Controls container */
+.chat-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* ⭐ UPDATED: Generic control button style */
+.control-btn {
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0 5px;
+    transition: color 0.2s;
+}
+
+.control-btn:hover {
+    color: #fff;
+}
+
+.maximize-btn {
+    font-size: 1rem; /* Make the maximize icon slightly smaller than close */
+}
+
+.close-btn {
+    font-size: 1.5rem;
+    color: #ff6b6b; /* Make close button slightly reddish for distinction */
+}
+
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message-row { display: flex; width: 100%; }
+.my-message { justify-content: flex-end; }
+.their-message { justify-content: flex-start; }
+
+.message-bubble {
+    max-width: 70%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    color: #fff;
+    word-wrap: break-word; /* Prevent long words from breaking layout */
+    
+    /* ⭐ NEW: Layout properties for Ticks */
+    position: relative;
+    display: flex;
+    flex-direction: column; /* Stack text and ticks */
+}
+
+.my-message .message-bubble { background: #E94560; /* Accent Color */ }
+.their-message .message-bubble { background: #2A2A40; }
+
+/* ⭐ NEW: Tick Styling */
+.message-meta {
+    align-self: flex-end; /* Push to right */
+    margin-top: 2px;
+    line-height: 0.8;
+}
+
+.message-ticks {
+    font-size: 0.7rem;
+    letter-spacing: -1px; /* Make ticks closer together */
+    font-weight: bold;
+}
+
+.message-ticks.delivered {
+    color: #ccc; /* Grey for delivered */
+}
+
+.message-ticks.read {
+    color: #4cd137; /* Bright Green/Blue for Read */
+}
+
+.chat-footer {
+    padding: 15px;
+    background: #16213E;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-footer input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+}
+
+.chat-footer button {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: #E94560;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.chat-locked-message {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    padding: 20px;
+    text-align: center;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-left: 8px;
+}
+.status-dot.online { background-color: #2ecc71; }
+.status-dot.offline { background-color: #e74c3c; }

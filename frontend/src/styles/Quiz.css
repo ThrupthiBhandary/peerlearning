@@ -1,0 +1,214 @@
+/* --- QuizListPage.jsx --- */
+/* ... existing code ... */
+.quiz-subject-group {
+    /* This is a .card, but with less internal padding */
+    padding: 1rem 2rem 2rem 2rem;
+}
+
+.quiz-subject-group h2 {
+/* ... existing code ... */
+    margin-bottom: 1.5rem;
+}
+
+.quiz-list {
+/* ... existing code ... */
+    gap: 1rem;
+}
+
+.quiz-list-item {
+    background-color: var(--background-dark);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem; /* ADDED: gap for spacing */
+    transition: all 0.2s ease;
+}
+
+.quiz-list-item:hover {
+/* ... existing code ... */
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.quiz-info h3 {
+/* ... existing code ... */
+    margin: 0 0 0.25rem 0;
+}
+.quiz-info p {
+/* ... existing code ... */
+    margin: 0;
+}
+
+/* REMOVED: This class is no longer used by your React component.
+.quiz-meta-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    align-self: stretch;
+    gap: 0.5rem;
+    min-width: 150px;
+}
+*/
+
+/* REMOVED: Your new component uses .quiz-score-chart-container instead.
+.quiz-progress-display {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+}
+*/
+
+/* REMOVED: This is replaced by .quiz-score-chart-container .score-text
+.quiz-progress-display .score-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+*/
+
+/* REMOVED: The horizontal bar track is no longer needed.
+.quiz-progress-display .progress-track {
+    flex-grow: 1;
+    height: 10px;
+    background-color: var(--background-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+*/
+
+/* REMOVED: The horizontal bar fill is no longer needed.
+.quiz-progress-display .progress-fill {
+    height: 100%;
+    background-color: var(--accent-green);
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+*/
+
+
+/* UPDATED: This class is now the main right-side container. */
+.quiz-list-item .item-actions {
+    display: flex;
+    flex-direction: column; /* Stack chart and button vertically */
+    align-items: flex-end;   /* Align them to the right */
+    justify-content: center; /* Center them vertically */
+    gap: 1rem;               /* Space between chart and button */
+    min-width: 150px;        /* Give it some space */
+}
+
+/* NEW: Styles for the pie chart component's container */
+.quiz-score-chart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem; /* Space between pie and text */
+    width: 100%; /* ⭐⭐ ADD THIS LINE ⭐⭐ */
+}
+
+/* NEW: Styles for the "2 / 3" text below the pie chart */
+.quiz-score-chart-container .score-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* NEW: Style for the "No attempts yet" text */
+.quiz-list-item .item-actions > span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    /* text-align: right; <-- REMOVE THIS */
+    /* Give it height so the button aligns similarly */
+    min-height: 120px; /* UPDATED: from height */
+    display: flex;
+    align-items: center;
+    width: 100%; /* ⭐⭐ ADD THIS LINE ⭐⭐ */
+    justify-content: flex-end; /* ⭐⭐ ADD THIS LINE (better than text-align) ⭐⭐ */
+}
+
+
+/* UPDATED: Ensure the button has a consistent width */
+.quiz-list-item .item-actions button {
+    font-size: 0.9rem;
+    width: 100%; /* Make button fill its container */
+    padding: 0.5rem 1rem;
+}
+
+/* Style the sub-headings in the form */
+.quiz-manager-form h3 {
+/* ... existing code ... */
+    color: var(--text-primary);
+}
+
+/* Style all labels in the quiz forms */
+.quiz-manager-form label {
+/* ... existing code ... */
+    margin-top: 0.5rem; /* Add spacing above labels */
+}
+
+/* Style for each question "card" in the manager */
+.question-editor-card {
+/* ... existing code ... */
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.question-header {
+/* ... existing code ... */
+    margin-bottom: 1rem;
+}
+
+.question-header h4 {
+/* ... existing code ... */
+    color: var(--text-primary);
+}
+
+/* Style for the "Remove" button */
+.remove-btn {
+/* ... existing code ... */
+    align-self: flex-start; /* ⭐ FIX: Align to the start */
+}
+.remove-btn:hover {
+/* ... existing code ... */
+    box-shadow: none;
+}
+
+/* Style for the option inputs */
+.option-input {
+/* ... existing code ... */
+    margin-bottom: 0.5rem !important; /* Override default input margin */
+}
+
+/* Add a pseudo-element for the A, B, C, D labels */
+.option-input::before {
+/* ... existing code ... */
+    color: var(--text-secondary);
+}
+.option-input:nth-of-type(1)::before { content: 'A'; }
+/* ... existing code ... */
+.option-input:nth-of-type(4)::before { content: 'D'; }
+
+/* Style for the "Add Question" button */
+.add-question-btn {
+/* ... existing code ... */
+    padding: 0.6rem 1rem; /* Make it a bit smaller */
+}
+.add-question-btn:hover {
+/* ... existing code ... */
+    box-shadow: none;
+}
+
+/* Style for the main "Save Entire Quiz" button */
+.submit-quiz-btn {
+/* ... existing code ... */
+    align-self: flex-start; /* ⭐ FIX: Align to the start */
+}
+.submit-quiz-btn:hover {
+/* ... existing code ... */
+    background-color: #218838; /* Darker green */
+}
