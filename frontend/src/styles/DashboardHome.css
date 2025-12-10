@@ -1,4 +1,4 @@
-/* --- Dashboard Container --- */
+/* --- General Container --- */
 .dashboard-container {
     display: flex;
     flex-direction: column;
@@ -15,28 +15,28 @@
     margin-top: 0.5rem;
 }
 
-/* --- 2. Image Banner Section --- */
+/* --- 2. Image/Video Banner Section (Fixed Height & Fit) --- */
 .banner-section {
     width: 100%;
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     border: 1px solid #333;
-    /* Setup aspect ratio container to prevent layout shift */
-    height: 300px; 
     background-color: #000;
+    position: relative;
+    height: 250px; 
 }
 
 .hero-image {
     width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensures the image covers the area without stretching */
-    object-position: center;
+    height: 100%; 
+    display: block;
+    object-fit: fill; 
     transition: transform 0.5s ease;
 }
 
 .banner-section:hover .hero-image {
-    transform: scale(1.02); /* Subtle zoom effect */
+    transform: scale(1.02);
 }
 
 /* --- 3. Quick Actions Row --- */
@@ -95,14 +95,31 @@
 /* --- 4. Main Grid Layout --- */
 .dashboard-grid-layout {
     display: grid;
-    /* ⭐ MODIFIED: Changed from '2fr 1fr' to '3fr 1fr' to make the left column wider and right column narrower */
-    grid-template-columns: 3fr 1fr; 
+    /* Left column clearly wider than right */
+    grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr);
     gap: 1.5rem;
+    align-items: flex-start;
+}
+
+/* Make sure left & right columns behave nicely */
+.grid-column-left {
+    width: 100%;
+}
+
+.grid-column-right {
+    width: 100%;
+    max-width: 380px;      /* 🔥 force right column to be visually narrower */
+    justify-self: end;     /* align it to the right edge */
 }
 
 @media (max-width: 768px) {
     .dashboard-grid-layout {
         grid-template-columns: 1fr; /* Stack on mobile */
+    }
+
+    .grid-column-right {
+        max-width: 100%;
+        justify-self: stretch;
     }
 }
 

@@ -184,7 +184,7 @@ function AvailabilityManager({ currentUserId }) {
     return (
         <div className="availability-manager-v2">
             <h3>Manage My Availability</h3>
-            <p>Select a day on the calendar to add or remove 1-hour time slots. (Weekly rules are not yet supported by this UI).</p>
+            <p>Select a day on the calendar to add or remove 1-hour time slots.</p>
 
             {message && (
                 <p className={`message ${message.startsWith('Error') ? 'error' : 'success'}`}>

@@ -154,14 +154,13 @@ router.put('/:sessionId', async (req, res) => {
 
 // Endpoint: POST /api/sessions/feedback
 // Purpose: Record rating and comments into the Feedback table and update tutor reputation.
+// Endpoint: POST /api/sessions/feedback
+// Purpose: Record rating and comments into the Feedback table and update tutor reputation.
 router.post('/feedback', async (req, res) => {
     const pool = req.pool;
-    // ⭐ CRITICAL FIX: Only get sessionId, rating, and comments from body.
-    // tutorId will be fetched from the database.
     const { sessionId, rating, comments } = req.body;
 
     // Validation
-    // ⭐ CRITICAL FIX: Removed tutorId from validation
     if (!sessionId || !rating) {
         return res.status(400).json({ error: 'Session ID and rating are required.' });
     }
@@ -186,35 +185,52 @@ router.post('/feedback', async (req, res) => {
         `;
         await pool.query(updateSessionQuery, [sessionId]);
         
-        // 3. Update the tutor's reputation score in the Users table
-        // We first need to find the tutor for this session
-        const [sessionRows] = await pool.query('SELECT tutor_id FROM Sessions WHERE session_id = ?', [sessionId]);
+        // 3. Recalculate tutor's average rating and update reputation_score
+        //    3.1 Get tutor_id for this session
+        const [sessionRows] = await pool.query(
+            'SELECT tutor_id FROM Sessions WHERE session_id = ?',
+            [sessionId]
+        );
         
         if (sessionRows.length === 0) {
-             await pool.query('ROLLBACK');
+            await pool.query('ROLLBACK');
             return res.status(404).json({ error: 'Session not found.' });
         }
         
         const tutorId = sessionRows[0].tutor_id;
         
-        // Now update their score (e.g., add the rating to their score)
+        //    3.2 Compute AVG rating across all feedback for this tutor
+        const [avgRows] = await pool.query(
+            `
+            SELECT AVG(F.rating) AS avg_rating
+            FROM Sessions S
+            JOIN Feedback F ON S.session_id = F.session_id
+            WHERE S.tutor_id = ?;
+            `,
+            [tutorId]
+        );
+
+        const avgRating = avgRows[0].avg_rating || 0; // null -> 0 fallback
+
+        //    3.3 Update Users.reputation_score with the average
         const updateTutorScoreQuery = `
-            UPDATE Users SET reputation_score = reputation_score + ? WHERE user_id = ?;
+            UPDATE Users SET reputation_score = ? WHERE user_id = ?;
         `;
-        await pool.query(updateTutorScoreQuery, [rating, tutorId]);
+        await pool.query(updateTutorScoreQuery, [avgRating, tutorId]);
 
-
-        await pool.query('COMMIT'); // Commit the transaction if all queries succeed
+        // --- COMMIT ---
+        await pool.query('COMMIT');
 
         res.status(201).json({ 
-            message: 'Feedback submitted and session marked as complete!' 
+            message: 'Feedback submitted, session marked as complete, and reputation updated!' 
         });
+        
 
     } catch (error) {
-        await pool.query('ROLLBACK'); // Rollback the transaction on error
+        await pool.query('ROLLBACK');
         console.error("Error submitting feedback:", error);
         if (error.code === 'ER_DUP_ENTRY') {
-             return res.status(409).json({ error: 'Feedback has already been submitted for this session.' });
+            return res.status(409).json({ error: 'Feedback has already been submitted for this session.' });
         }
         res.status(500).json({ error: 'Failed to submit feedback due to a database error.' });
     }
@@ -284,6 +300,27 @@ router.get('/chat/permission/:sessionId', async (req, res) => {
     } catch (error) {
         console.error("Chat permission error:", error);
         res.status(500).json({ error: "Server error checking chat permissions" });
+    }
+});
+router.get('/ratings/:tutorId', async (req, res) => {
+    const pool = req.pool;
+    const { tutorId } = req.params;
+
+    try {
+        const [rows] = await pool.query(`
+            SELECT 
+                S.session_id,
+                F.rating,
+                F.comments
+            FROM Sessions S
+            JOIN Feedback F ON S.session_id = F.session_id
+            WHERE S.tutor_id = ?
+        `, [tutorId]);
+
+        res.json(rows);
+    } catch (error) {
+        console.error("Error fetching tutor ratings:", error);
+        res.status(500).json({ error: 'Failed to get ratings' });
     }
 });
 

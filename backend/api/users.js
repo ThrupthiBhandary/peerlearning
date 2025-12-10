@@ -53,6 +53,32 @@ router.get('/:userId/portfolio', async (req, res) => {
         res.status(500).json({ error: 'Failed to retrieve user portfolio.' });
     }
 });
+router.get('/:userId/stats', async (req, res) => {
+    const pool = req.pool;
+    const { userId } = req.params;
+
+    try {
+        // Run two queries in parallel to get the counts
+        const [sessionCountRows] = await pool.query(
+            `SELECT COUNT(*) AS count FROM Sessions WHERE (tutor_id = ? OR learner_id = ?) AND status = 'Completed'`,
+            [userId, userId]
+        );
+
+        const [quizCountRows] = await pool.query(
+            `SELECT COUNT(*) AS count FROM QuizAttempts WHERE user_id = ?`,
+            [userId]
+        );
+
+        res.json({
+            sessions_completed: sessionCountRows[0].count,
+            quizzes_taken: quizCountRows[0].count
+        });
+
+    } catch (error) {
+        console.error("Error fetching user stats:", error);
+        res.status(500).json({ error: 'Failed to retrieve stats.' });
+    }
+});
 
 
 module.exports = router;

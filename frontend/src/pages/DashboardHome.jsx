@@ -13,9 +13,15 @@ function DashboardHome() {
     const [nextSession, setNextSession] = useState(null);
     const [isLoadingSession, setIsLoadingSession] = useState(true);
     
-    // ⭐ NEW: Community Feed State
+    // Community Feed State
     const [communityPosts, setCommunityPosts] = useState([]);
     const [isLoadingPosts, setIsLoadingPosts] = useState(true);
+
+    // ⭐ NEW: Stats State
+    const [stats, setStats] = useState({
+        sessionsCompleted: 0,
+        quizzesTaken: 0,
+    });
 
     // Random Quote State
     const [quote, setQuote] = useState({ text: '', author: '' });
@@ -38,7 +44,11 @@ function DashboardHome() {
             const parsedUser = JSON.parse(storedUser);
             setUser(parsedUser);
             if (parsedUser.id) {
+                // existing
                 fetchNextSession(parsedUser.id);
+                // ⭐ NEW: fetch extra info + stats from backend
+                fetchUserInfo(parsedUser.id);
+                fetchUserStats(parsedUser.id);
             }
         }
 
@@ -48,12 +58,45 @@ function DashboardHome() {
         else if (hour < 18) setGreeting('Good Afternoon');
         else setGreeting('Good Evening');
 
-        // 3. Random Quote
+        // 3. Pick a Random Quote
         setQuote(quotes[Math.floor(Math.random() * quotes.length)]);
         
         // 4. Fetch Community Posts
         fetchCommunityPosts();
     }, []);
+
+    // ⭐ NEW: Fetch detailed user info (includes reputation_score, is_tutor, etc.)
+    const fetchUserInfo = async (userId) => {
+        try {
+            // NOTE: if your server uses /api/user (singular), change 'users' -> 'user'
+            const res = await axios.get(`${API_BASE_URL}/api/users/${userId}/info`);
+            const data = res.data; 
+            // { user_id, username, user_type, reputation_score, is_tutor, created_at }
+
+            setUser(prev => ({
+                ...prev,
+                ...data,
+                id: data.user_id || prev.id,
+                username: data.username || prev.username,
+            }));
+        } catch (error) {
+            console.error("Error fetching user info:", error);
+        }
+    };
+
+    // ⭐ NEW: Fetch user stats (sessions_completed, quizzes_taken)
+    const fetchUserStats = async (userId) => {
+        try {
+            // NOTE: if your server uses /api/user (singular), change 'users' -> 'user'
+            const res = await axios.get(`${API_BASE_URL}/api/users/${userId}/stats`);
+            setStats({
+                sessionsCompleted: res.data.sessions_completed || 0,
+                quizzesTaken: res.data.quizzes_taken || 0,
+            });
+        } catch (error) {
+            console.error("Error fetching user stats:", error);
+        }
+    };
 
     const fetchNextSession = async (userId) => {
         setIsLoadingSession(true);
@@ -81,7 +124,7 @@ function DashboardHome() {
         }
     };
 
-    // ⭐ NEW: Fetch real collaboration posts
+    // Fetch real collaboration posts
     const fetchCommunityPosts = async () => {
         setIsLoadingPosts(true);
         try {
@@ -117,14 +160,20 @@ function DashboardHome() {
                 <p>Ready to level up your skills today?</p>
             </div>
 
-            {/* --- 2. IMAGE BANNER --- */}
+            {/* --- 2. VIDEO BANNER (UPDATED) --- */}
             <div className="banner-section">
-                <img 
-                    src="/dashboard-banner.jpg" 
-                    alt="Motivation: Never Give Up" 
-                    className="hero-image"
-                    onError={(e) => {e.target.src = 'https://via.placeholder.com/1200x300?text=Motivation+Loading...';}} 
-                />
+                {/* Replaced img with video. Uses the same 'hero-image' class for styling. */}
+                <video 
+                    className="hero-image" 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline
+                >
+                    {/* Make sure 'banner1.mp4' is in your public folder */}
+                    <source src="/banner1.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                </video>
                 
                 <div className="banner-quote-overlay">
                     <p className="quote-text">"{quote.text}"</p>
@@ -204,35 +253,47 @@ function DashboardHome() {
                         <h3>📊 My Stats</h3>
                         <div className="stats-mini-grid">
                             <div className="mini-stat">
-                                <span className="num">{user.reputation_score || 0}</span>
+                                <span className="num">{user.reputation_score ?? 0}</span>
                                 <span className="label">Reputation</span>
                             </div>
                             <div className="mini-stat">
-                                <span className="num">--</span>
+                                <span className="num">{stats.sessionsCompleted}</span>
                                 <span className="label">Sessions</span>
                             </div>
+                            {/* If you later want a third stat:
+                            <div className="mini-stat">
+                                <span className="num">{stats.quizzesTaken}</span>
+                                <span className="label">Quizzes Taken</span>
+                            </div>
+                            */}
                         </div>
                     </div>
 
-                    {/* ⭐ DYNAMIC COMMUNITY FEED with OLD SIZE/STYLE */}
+                    {/* Community Feed */}
                     <div className="dashboard-card collab-feed">
                         <h3>🔥 Community Activity</h3>
-
                         {isLoadingPosts ? (
                             <p>Loading feed...</p>
                         ) : communityPosts.length === 0 ? (
-                            <p style={{ color: '#888', fontStyle: 'italic' }}>No active posts yet.</p>
+                            <p style={{color: '#888', fontStyle: 'italic'}}>No active posts yet.</p>
                         ) : (
                             <ul className="activity-list">
                                 {communityPosts.map(post => (
                                     <li key={post.post_id}>
-                                        <span className={getTagClass(post.post_type)}>{post.post_type}</span>
-                                        <p>{post.title}</p>
+                                        <div style={{display: 'flex', alignItems: 'center', marginBottom: '4px'}}>
+                                            <span className={getTagClass(post.post_type)}>{post.post_type}</span>
+                                            <span style={{fontSize: '0.8rem', color: '#888', marginLeft: 'auto'}}>
+                                                {new Date(post.created_at).toLocaleDateString()}
+                                            </span>
+                                        </div>
+                                        <p style={{margin: 0, fontWeight: '500'}}>{post.title}</p>
+                                        <p style={{fontSize: '0.85rem', color: '#aaa', margin: '2px 0 0 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>
+                                            {post.description}
+                                        </p>
                                     </li>
                                 ))}
                             </ul>
                         )}
-
                         <Link to="/collaborate" className="view-more-btn">View Board</Link>
                     </div>
 
